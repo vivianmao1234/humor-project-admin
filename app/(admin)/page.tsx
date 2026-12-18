@@ -83,7 +83,7 @@ export default async function Dashboard() {
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Users" value={p.length} />
-        <Stat label="Captions" value={c.length} />
+        <Stat label="Jokes" value={c.length} />
         <Stat label="Votes" value={v.length} />
         <Stat label="Upvote rate" value={upRate === null ? '—' : `${upRate}%`} hint="share of votes that are ▲" />
       </section>
@@ -111,21 +111,21 @@ export default async function Dashboard() {
       </section>
 
       <div className="grid gap-6 md:grid-cols-2">
-        <Panel title="Funniest captions" subtitle="Highest score (▲ minus ▼)">
+        <Panel title="Funniest jokes" subtitle="Highest score (▲ minus ▼)">
           {top.length === 0 ? <Empty /> : top.map((s) => (
             <Row key={s.id} left={s.content} right={`${s.score > 0 ? '+' : ''}${s.score}`} sub={`${s.up}▲ ${s.down}▼ · ${s.topic}`} />
           ))}
         </Panel>
 
-        <Panel title="Most divisive" subtitle="Captions people disagree on">
-          {divisive.length === 0 ? <Empty text="No caption has both ▲ and ▼ votes yet." /> : divisive.map((s) => (
+        <Panel title="Most divisive" subtitle="Jokes people disagree on">
+          {divisive.length === 0 ? <Empty text="No joke has both ▲ and ▼ votes yet." /> : divisive.map((s) => (
             <Row key={s.id} left={s.content} right={`${s.up}▲ ${s.down}▼`} sub={s.topic} />
           ))}
         </Panel>
 
-        <Panel title="Best topics" subtitle="Average score per caption">
+        <Panel title="Best topics" subtitle="Average score per joke">
           {topTopics.length === 0 ? <Empty /> : topTopics.map((t) => (
-            <Row key={t.topic} left={t.topic} right={t.avg.toFixed(1)} sub={`${t.captions} caption${t.captions === 1 ? '' : 's'}`} />
+            <Row key={t.topic} left={t.topic} right={t.avg.toFixed(1)} sub={`${t.captions} joke${t.captions === 1 ? '' : 's'}`} />
           ))}
         </Panel>
 

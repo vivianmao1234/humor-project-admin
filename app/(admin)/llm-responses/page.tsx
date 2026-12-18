@@ -23,9 +23,9 @@ export default async function LlmResponsesPage({ searchParams }: PageProps<'/llm
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">LLM responses</h1>
+        <h1 className="text-2xl font-bold">AI responses</h1>
         <p className="text-sm text-zinc-500">
-          Every call the pipeline made, newest first (last 100).
+          Every time Lion Laughs asked an AI model for jokes, newest first (last 100).
           {!onlyErrors && rows.length > 0 && ` ${ok.length} of ${rows.length} succeeded${avg !== null ? `, averaging ${avg.toFixed(1)}s` : ''}.`}
         </p>
       </div>
@@ -36,7 +36,7 @@ export default async function LlmResponsesPage({ searchParams }: PageProps<'/llm
       </div>
 
       {error && <p className="text-red-600">Couldn’t load: {error.message}</p>}
-      {rows.length === 0 && !error && <p className="text-sm text-zinc-500">No LLM calls yet.</p>}
+      {rows.length === 0 && !error && <p className="text-sm text-zinc-500">No AI calls yet.</p>}
       <div className="space-y-3">
         {rows.map((r) => <ResponseCard key={r.id} response={r} showRequest />)}
       </div>

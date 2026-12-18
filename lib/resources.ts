@@ -26,7 +26,7 @@ export type Resource = {
 export const RESOURCES: Record<string, Resource> = {
   terms: {
     table: 'terms',
-    title: 'Terms',
+    title: 'Columbia terms',
     description: 'Campus lore injected into prompts as {{terms}}. Higher priority terms are included first.',
     orderBy: { column: 'priority', ascending: false },
     fields: [
@@ -37,8 +37,8 @@ export const RESOURCES: Record<string, Resource> = {
   },
   examples: {
     table: 'caption_examples',
-    title: 'AI generation examples',
-    description: 'Example captions injected into prompts as {{examples}}. Leave the flavor empty to use an example for every flavor.',
+    title: 'Example jokes',
+    description: 'Example jokes injected into prompts as {{examples}}. Leave the flavor empty to use an example for every flavor.',
     orderBy: { column: 'id', ascending: false },
     fields: [
       { name: 'humor_flavor_id', label: 'Flavor', type: 'select', options: { table: 'humor_flavors', labelColumn: 'slug', allowNone: 'All flavors' } },
@@ -48,7 +48,7 @@ export const RESOURCES: Record<string, Resource> = {
   },
   models: {
     table: 'llm_models',
-    title: 'LLM models',
+    title: 'AI models',
     description: 'Models the pipeline can call. Inactive models are skipped, including as fallbacks.',
     orderBy: { column: 'id', ascending: true },
     fields: [
@@ -60,7 +60,7 @@ export const RESOURCES: Record<string, Resource> = {
   },
   providers: {
     table: 'llm_providers',
-    title: 'LLM providers',
+    title: 'AI providers',
     description: 'Companies whose models the pipeline can use.',
     orderBy: { column: 'id', ascending: true },
     fields: [
@@ -71,14 +71,14 @@ export const RESOURCES: Record<string, Resource> = {
   },
   'signup-domains': {
     table: 'allowed_signup_domains',
-    title: 'Allowed signup domains',
+    title: 'School domains',
     description: 'Anyone with an email on these domains can sign in to the rating app.',
     orderBy: { column: 'domain', ascending: true },
     fields: [{ name: 'domain', label: 'Domain', type: 'text', required: true, lowercase: true, placeholder: 'e.g. columbia.edu' }],
   },
   'whitelisted-emails': {
     table: 'whitelisted_email_addresses',
-    title: 'Whitelisted emails',
+    title: 'Invited emails',
     description: 'Individual emails allowed to sign in even if their domain isn’t on the list.',
     orderBy: { column: 'email', ascending: true },
     fields: [

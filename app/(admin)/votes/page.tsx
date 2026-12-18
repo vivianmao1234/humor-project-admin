@@ -61,7 +61,7 @@ export default async function VotesPage({ searchParams }: PageProps<'/votes'>) {
           <thead className="border-b bg-zinc-50 text-left text-zinc-500">
             <tr>
               <th className="px-4 py-2 font-medium">Vote</th>
-              <th className="px-4 py-2 font-medium">Caption</th>
+              <th className="px-4 py-2 font-medium">Joke</th>
               <th className="px-4 py-2 font-medium">Voter</th>
               <th className="px-4 py-2 font-medium">When</th>
             </tr>
@@ -79,7 +79,7 @@ export default async function VotesPage({ searchParams }: PageProps<'/votes'>) {
                       : <span className="font-medium text-blue-700">▼ Down</span>}
                   </td>
                   <td className="px-4 py-3">
-                    <p className="max-w-md">{r.captions?.content ?? '(deleted caption)'}</p>
+                    <p className="max-w-md">{r.captions?.content ?? '(deleted joke)'}</p>
                     {r.captions && <p className="text-xs text-zinc-500">{r.captions.topic}</p>}
                   </td>
                   <td className="px-4 py-3 text-zinc-600">{voter ? displayName(voter) : r.user_id.slice(0, 8)}</td>

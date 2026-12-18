@@ -36,11 +36,11 @@ export default async function PromptChainsPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Prompt chains</h1>
+        <h1 className="text-2xl font-bold">Joke styles</h1>
         <p className="text-sm text-zinc-500">
-          Each chain (humor flavor) runs its steps in order; each step’s output feeds the next as{' '}
-          <code className="rounded bg-zinc-100 px-1">{'{{previous_output}}'}</code>. The mix sets how many captions each
-          chain writes per request. Right now a request produces <strong>{total}</strong> caption{total === 1 ? '' : 's'}.
+          Each joke style is a prompt chain. It runs its steps in order; each step’s output feeds the next as{' '}
+          <code className="rounded bg-zinc-100 px-1">{'{{previous_output}}'}</code>. The mix sets how many jokes each
+          style writes per request. Right now a request produces <strong>{total}</strong> joke{total === 1 ? '' : 's'}.
         </p>
       </div>
       {error && <p className="text-red-600">Couldn’t load: {error.message}</p>}
@@ -65,7 +65,7 @@ export default async function PromptChainsPage() {
                     {s.llm_models?.api_model_id ?? 'no model'}
                     {s.llm_models && !s.llm_models.is_active && ' (inactive)'}
                   </span>
-                  <span className="text-xs text-zinc-500">temperature {Number(s.temperature).toFixed(1)}</span>
+                  <span className="text-xs text-zinc-500">creativity {Number(s.temperature).toFixed(1)}</span>
                 </div>
                 <details className="mt-2">
                   <summary className="cursor-pointer text-xs text-zinc-500 hover:text-zinc-800">Prompt template</summary>

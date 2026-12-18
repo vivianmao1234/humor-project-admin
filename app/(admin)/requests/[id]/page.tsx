@@ -53,14 +53,14 @@ export default async function RequestDetailPage({ params }: PageProps<'/requests
         return (
           <section key={chain.id} className="space-y-3 rounded-xl border bg-white p-5">
             <h2 className="font-semibold">
-              Prompt chain <span className="font-mono">{chain.humor_flavors?.slug ?? '(deleted flavor)'}</span>
+              Joke style <span className="font-mono">{chain.humor_flavors?.slug ?? '(deleted flavor)'}</span>
             </h2>
-            {chainResponses.length === 0 && <p className="text-sm text-zinc-500">No LLM calls recorded.</p>}
+            {chainResponses.length === 0 && <p className="text-sm text-zinc-500">No AI calls recorded.</p>}
             {chainResponses.map((resp) => <ResponseCard key={resp.id} response={resp} />)}
             <div>
-              <p className="text-sm font-medium">Captions saved ({chainCaptions.length})</p>
+              <p className="text-sm font-medium">Jokes saved ({chainCaptions.length})</p>
               {chainCaptions.length === 0 ? (
-                <p className="text-sm text-zinc-500">None. This chain failed or returned unusable output.</p>
+                <p className="text-sm text-zinc-500">None. This style failed or returned unusable output.</p>
               ) : (
                 <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
                   {chainCaptions.map((c) => <li key={c.id}>{c.content}</li>)}

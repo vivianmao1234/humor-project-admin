@@ -32,8 +32,8 @@ export default async function RequestsPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Generation requests</h1>
-        <p className="text-sm text-zinc-500">One row per “Generate” click. Open one to see every LLM call it made.</p>
+        <h1 className="text-2xl font-bold">Joke requests</h1>
+        <p className="text-sm text-zinc-500">One row per “Generate” click in Lion Laughs. Open one to see every AI call it made.</p>
       </div>
       {error && <p className="text-red-600">Couldn’t load: {error.message}</p>}
 
@@ -44,8 +44,8 @@ export default async function RequestsPage() {
               <th className="px-4 py-2 font-medium">#</th>
               <th className="px-4 py-2 font-medium">Topic</th>
               <th className="px-4 py-2 font-medium">Status</th>
-              <th className="px-4 py-2 font-medium">Captions</th>
-              <th className="px-4 py-2 font-medium">LLM calls</th>
+              <th className="px-4 py-2 font-medium">Jokes</th>
+              <th className="px-4 py-2 font-medium">AI calls</th>
               <th className="px-4 py-2 font-medium">Took</th>
               <th className="px-4 py-2 font-medium">User</th>
               <th className="px-4 py-2 font-medium">When</th>
@@ -53,7 +53,7 @@ export default async function RequestsPage() {
           </thead>
           <tbody className="divide-y">
             {rows.length === 0 ? (
-              <tr><td colSpan={8} className="px-4 py-8 text-center text-zinc-500">No requests yet. Generate captions in the rating app.</td></tr>
+              <tr><td colSpan={8} className="px-4 py-8 text-center text-zinc-500">No requests yet. Generate jokes in Lion Laughs.</td></tr>
             ) : rows.map((r) => {
               const failedCalls = r.llm_model_responses.filter((x) => x.error).length;
               const took = r.completed_at ? Math.round((+new Date(r.completed_at) - +new Date(r.created_at)) / 1000) : null;

@@ -35,7 +35,7 @@ export default function CaptionRow({ caption }: { caption: Caption }) {
   function remove() {
     const votes = caption.up + caption.down;
     const warning = votes ? ` Its ${votes} vote${votes === 1 ? '' : 's'} will be deleted too.` : '';
-    if (!confirm(`Delete this caption?${warning}`)) return;
+    if (!confirm(`Delete this joke?${warning}`)) return;
     startTransition(async () => {
       const res = await deleteCaptionAction(caption.id);
       if (res.error) setError(res.error);

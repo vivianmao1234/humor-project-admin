@@ -41,7 +41,7 @@ export default async function UsersPage() {
             <tr>
               <th className="px-4 py-2 font-medium">User</th>
               <th className="px-4 py-2 font-medium">Email</th>
-              <th className="px-4 py-2 font-medium">Captions</th>
+              <th className="px-4 py-2 font-medium">Jokes</th>
               <th className="px-4 py-2 font-medium">Votes</th>
               <th className="px-4 py-2 font-medium">Joined</th>
             </tr>

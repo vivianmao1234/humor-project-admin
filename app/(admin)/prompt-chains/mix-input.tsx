@@ -21,7 +21,7 @@ export default function MixInput({ humorFlavorId, initial }: { humorFlavorId: nu
       className="flex items-end gap-2"
     >
       <label className="flex flex-col gap-1 text-sm">
-        <span className="text-zinc-600">Captions per request (mix)</span>
+        <span className="text-zinc-600">Jokes per Generate click</span>
         <input
           type="number"
           min={0}

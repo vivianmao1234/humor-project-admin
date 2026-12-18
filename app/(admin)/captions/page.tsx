@@ -36,14 +36,14 @@ export default async function CaptionsPage({ searchParams }: PageProps<'/caption
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Captions</h1>
-          <p className="text-sm text-zinc-500">AI-generated media. Create, edit, or delete captions.</p>
+          <h1 className="text-2xl font-bold">Jokes</h1>
+          <p className="text-sm text-zinc-500">Every AI-written joke in Lion Laughs. Add, edit, or delete them.</p>
         </div>
         <form className="flex gap-2">
           <input
             name="q"
             defaultValue={query}
-            placeholder="Search captions or topics"
+            placeholder="Search jokes or topics"
             className="w-56 rounded-md border bg-white px-3 py-2 text-sm"
           />
           <button className="rounded-md border bg-white px-3 py-2 text-sm hover:bg-zinc-50">Search</button>
@@ -52,13 +52,13 @@ export default async function CaptionsPage({ searchParams }: PageProps<'/caption
 
       <NewCaptionForm />
 
-      {error && <p className="text-red-600">Couldn’t load captions: {error.message}</p>}
+      {error && <p className="text-red-600">Couldn’t load jokes: {error.message}</p>}
 
       <div className="overflow-x-auto rounded-xl border bg-white">
         <table className="w-full text-sm">
           <thead className="border-b bg-zinc-50 text-left text-zinc-500">
             <tr>
-              <th className="px-4 py-2 font-medium">Caption</th>
+              <th className="px-4 py-2 font-medium">Joke</th>
               <th className="px-4 py-2 font-medium">Topic</th>
               <th className="px-4 py-2 font-medium">Votes</th>
               <th className="px-4 py-2 font-medium">Source</th>
@@ -70,7 +70,7 @@ export default async function CaptionsPage({ searchParams }: PageProps<'/caption
             {rows.length === 0 ? (
               <tr>
                 <td colSpan={6} className="px-4 py-8 text-center text-zinc-500">
-                  {query ? 'No captions match that search.' : 'No captions yet.'}
+                  {query ? 'No jokes match that search.' : 'No jokes yet.'}
                 </td>
               </tr>
             ) : (
